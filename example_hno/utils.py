@@ -154,7 +154,9 @@ def parse_geom(text):
     return atoms, bonds, angles, dist
 
 
-# Example usage with the provided input:
+def cos_rule(side_1: float, side_2: float, angle: float) -> float:
+    return np.sqrt(side_1**2 + side_2**2 - 2*side_1*side_2*np.cos(angle))
+
 if __name__ == "__main__":
     example_text = '''
 frozen-core CCSD / cc-pVDZ
@@ -184,3 +186,4 @@ AHNO =      107.854253386324515
     print("angles:", angles)
     print("distance matrix:")
     print(dist_matrix)
+
