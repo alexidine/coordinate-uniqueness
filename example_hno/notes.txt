@@ -4,4 +4,7 @@ what are the next steps ?
 - do i generate the redundant internal coords when given RNH, RNO, AHNO
 - do i compare the interatomic distance matrix
 
-how are graph data structures represented in python
+three types of representations
+- internal coords (zmat)
+- cartesian coords (xyz)
+- distance matrix
