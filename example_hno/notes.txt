@@ -1,0 +1,7 @@
+ok so i can parse the input files to extract (RNH, RNO, AHNO) and the interatom dist matrix
+
+what are the next steps ?
+- do i generate the redundant internal coords when given RNH, RNO, AHNO
+- do i compare the interatomic distance matrix
+
+how are graph data structures represented in python
