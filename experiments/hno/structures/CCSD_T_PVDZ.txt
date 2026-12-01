@@ -1,0 +1,22 @@
+
+frozen-core CCSD / cc-pVDZ
+H                               
+N 1 RNH*                        
+O 2 RNO* 1 AHNO*                
+ 
+All units below are in Angstroms for distances and degrees for angles. 
+
+frozen-core CCSD(T) / cc-pVDZ 
+RNH  =        1.071836033792577
+RNO  =        1.219688370998177
+AHNO =      107.666230189902038
+
+Interatomic distance matrix (Angstroms)
+
+                 H             N             O
+                [ 1]        [ 2]        [ 3]
+  H    [ 1]     0.00000
+  N    [ 2]     1.07184     0.00000
+  O    [ 3]     1.85201     1.21969     0.00000
+
+
