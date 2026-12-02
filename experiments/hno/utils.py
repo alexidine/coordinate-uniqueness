@@ -1,6 +1,70 @@
 import re
 import numpy as np
 
+from Molecule import Molecule
+
+def temp(path: str = 'structures/CCSD_T_PVTZ.txt') -> Molecule:
+    with open(path, 'r') as f:
+        struct = parse_geom(f.read())
+
+    mol = Molecule(
+            len(struct[0]), 
+            struct[0], 
+            struct[1], 
+            struct[2], 
+            struct[3]
+    )
+
+    return mol
+
+def parse_zmat(text: str) -> dict:
+    
+    ''' sample input '''
+    '''
+    frozen-core CCSD / cc-pVDZ
+    H                               
+    N 1 RNH*                        
+    O 2 RNO* 1 AHNO*                
+     
+    All units below are in Angstroms for distances and degrees for angles. 
+
+    frozen-core CCSD / cc-pVDZ 
+    RNH  =        1.068634284571351 
+    RNO  =        1.210626131709865 
+    AHNO =      107.854253386324515 
+
+       Interatomic distance matrix (Angstroms)
+
+                     H             N             O
+                    [ 1]        [ 2]        [ 3]
+      H    [ 1]     0.00000
+      N    [ 2]     1.06864     0.00000
+      O    [ 3]     1.84415     1.21063     0.00000
+    '''
+
+    lines = [line.rstrip() for line in text.strip().splitlines()]
+
+    atoms: List[str]     = []
+    bonds: List[float]   = []
+    angles: List[float]  = []
+    diheds: List[float]  = []
+
+    zmat_line = False
+
+    for line in lines:
+        l = line.split()
+
+        if zmat_line == True:
+            atoms.append(l[0])
+
+    pass
+
+
+    
+
+
+
+
 def parse_geom(text):
     """
     Parse a geometry input in the specified format.
@@ -151,7 +215,13 @@ def parse_geom(text):
             dist[i, j] = val
             dist[j, i] = val
 
-    return atoms, bonds, angles, dist
+    z_mat = {
+            'atoms': atoms, 
+            'bonds': bonds, 
+            'angles': angles
+            }
+
+    return atoms, bonds, angles, dist, z_mat
 
 def rmse(true, pred):
     return np.linalg.norm(pred - true)
