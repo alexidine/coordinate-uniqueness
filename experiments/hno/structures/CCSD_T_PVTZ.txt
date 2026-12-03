@@ -1,5 +1,5 @@
 
-frozen-core CCSD / cc-pVDZ
+frozen-core CCSD(T) / cc-pVTZ
 H                               
 N 1 RNH*                        
 O 2 RNO* 1 AHNO*                
