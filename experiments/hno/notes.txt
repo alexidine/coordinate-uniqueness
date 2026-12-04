@@ -1,10 +1,70 @@
 ok so i can parse the input files to extract (RNH, RNO, AHNO) and the interatom dist matrix
 
-what are the next steps ?
-- do i generate the redundant internal coords when given RNH, RNO, AHNO
-- do i compare the interatomic distance matrix
-
 three types of representations
 - internal coords (zmat)
 - cartesian coords (xyz)
-- distance matrix
+- redundant internal coords (not_zmat)
+- distance matrix (subset of not_zmat)
+
+given 3N-6 internal coords (RNH, RNO, AHNO), i can
+  - 1) build xyz representation
+  - 2) convert xyz -> 3N (redundant) internal coordinates
+
+"""
+this is OK and mathematically sound/unique since 3N-6 uniquely defines 
+DoF of the redundant internal coords. this means:
+  - we do not have to re-run <CC|CC> calculations to optimize geometries
+    - this is good bc do not have to:
+      - make sure that we have exact same CC conditions
+      - make sure that estimates w different 3N-6 coord defs converge to
+        same geometry
+  - it could still be helpful to try to re-run (?)
+    - or make sure to explain this part rlly rlly well in the report
+"""
+
+ok so now, for a given 3N-6 optimization, we have the full internal coordinates 3N
+for each composite calculation (as well as the truth)
+
+the next steps are
+
+   - 1) sample permutations p of 3N-6 from 3N
+       - specifically sample side-angle-side 
+         (need to think if this always true, but generally zmat is only side-angle-side)
+
+   - 2) for each p, take those coords from the full reps of each composite then,
+
+       - A) calculate composite, then convert to redundant coords; i.e.,
+          - i) linear comb of zmats to get composite
+          - ii) convert (ONE (composite) output zmat): zmat -> xyz -> redundant
+
+       - B) calculate delta, then convert to redundant coords, then composite;
+          - i) subtract small basis zmats
+          - ii) convert (TWO (base and delta) output zmat): zmat -> xyz -> redundant
+          - iii) combine base + delta (redundant coords) to get composite
+
+       - C) convert to redundant coords, then calculate composite
+          - i) convert (THREE (composite item) zmat): zmat -> xyz -> redundant
+          - ii) combine the redundant coords in the composite scheme
+
+   - 3) compare for each set of permutations {p_1, p_2, p3} \in redundant coords:
+
+       - a) for each method (A, B, C), is the redundant coords matrix unique
+          - if not, go to b)
+          - maybe not useful, but can also look what is variance of each p (can go in SM)
+
+       - b) which method had the lowest variance in composite redundant coords ?
+             - which individual trial (comb of p_i, method_j) had the smallest error
+             - averaging across each p, which method_i had the smallest error
+             - avg across each method, which p_i had the smallest error (idk if even a useful quantity) 
+
+   - 4) idk if needed if i'm feeling lazy for this write-up, but (assuming nonzero error and var;
+        and also that C was the best method), it would be interesting to check if subset of 
+        redundant coords (e.g., distmat or something clever (like 3N-6 type of clever) could
+        produce zero variance in method C.
+
+SO REMEMBER:
+    - want to know if there is a method that is permutation invariant (THIS IS NUMBER ONE)
+    - then, supplementary analysis can look at if permutation invariant gives the best estimate
+    - then, sub-sup analysis can look at if subset of redundant matrix can give permutation
+      invariance -- assuming that method C is i) permutation invariant and ii) the best estimate
+
